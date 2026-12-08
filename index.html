@@ -690,6 +690,25 @@ body.dark .trend.up{color:#ff9d90}body.dark .trend.down{color:#7fd69a}
 @media(max-width:850px){.story-jump{top:auto;bottom:70px;left:10px}}
 @media(max-width:600px){.map-credit{display:none}.hbar{grid-template-columns:84px 1fr 54px}.story-credit{max-width:48%;font-size:9px}}
 
+
+/* ===== v4: ponsel (<=600px) - menu bisa dibuka-tutup, bar bawah satu baris ===== */
+.menu-toggle{display:none}
+@media(max-width:600px){
+  .menu-toggle{display:inline-flex;position:absolute;z-index:1300;left:5px;bottom:5px;min-height:32px;padding:7px 10px;font-size:10px;font-weight:800}
+  .map-layout{display:none}
+  body.menu-open .map-layout{display:flex;z-index:1250;width:min(220px,calc(100vw - 10px));bottom:46px}
+  body.menu-open .map-layout .map-panel{padding:10px}
+  .map-bottom{left:78px;right:5px;bottom:5px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .map-bottom::-webkit-scrollbar{display:none}
+  .map-bottom .btn{flex:0 0 auto;white-space:nowrap}
+  .map-toolbar{flex-wrap:nowrap;gap:5px}
+  .search-wrap{flex:1 1 auto;min-width:0;width:auto}
+  .map-toolbar .btn{flex:0 0 auto;white-space:nowrap}
+  #measure-clear{padding:8px 9px;font-size:10px}
+  .navigation-reopen{display:none!important}
+  .ol-zoom{bottom:50px!important}
+}
+
 /* MODE TERANG: garis tepi hijau tegas untuk semua popup & panel */
 body:not(.dark) .map-panel,
 body:not(.dark) .map-topbar,
@@ -1222,6 +1241,7 @@ body.dark .measure-clear { border-color:#d88b80; color:#ffd6cf; background:#3827
     <div class="note" style="margin-top: 5px; padding: 5px; text-align: center;">Tersimpan otomatis di perangkat. Estimasi memakai harga acuan nasional.</div>
   </section>
 
+  <button class="btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false">☰ Menu</button>
   <div class="map-bottom">
     <button class="btn hidden" id="clear-route-button" type="button" title="Hapus garis rute dan titik awal dari peta">X Hapus Rute</button>
     <button class="btn" id="shop-toggle-btn" type="button">📝 Daftar Belanja</button>
@@ -2077,6 +2097,18 @@ function initialize() {
   S.map=getMap();
   if(!S.map||!window.ol) return false;
   try {
+    // Performa: matikan hover/highlight bawaan qgis2web (memindai semua fitur tiap gerakan jari/mouse)
+    try {
+      window.doHover=false; window.doHighlight=false;
+      if(typeof onPointerMove==="function") S.map.un("pointermove",onPointerMove);
+      if(typeof pointerOnFeature==="function") S.map.un("pointermove",pointerOnFeature);
+    } catch(e) {}
+    // Performa ponsel: batasi resolusi kanvas (layar 3x terlalu berat)
+    try {
+      if(window.matchMedia("(pointer:coarse)").matches && (window.devicePixelRatio||1)>2) { S.map.pixelRatio_=2; S.map.updateSize(); }
+    } catch(e) {}
+    // Ponsel: jaringan jalan mati secara default agar peta ringan (bisa dinyalakan di Lapisan Peta)
+    try { if(window.matchMedia("(max-width:600px)").matches) $("toggle-roads").checked=false; } catch(e) {}
     createBasemaps();
     if(!configureLayers()) return false;
     bindPopup(); bindControls();
@@ -2696,6 +2728,15 @@ function initUpgrade(){
   new MutationObserver(layoutPopup).observe($("popup"),{attributes:true,attributeFilter:["class"]});
   window.addEventListener("resize",layoutPopup);
   layoutPopup();
+
+  /* ---------- Ponsel: menu panel & popup/belanja saling menutup ---------- */
+  const isMobile=()=>window.matchMedia("(max-width:600px)").matches;
+  function setMenu(open){ document.body.classList.toggle("menu-open",open); $("menu-toggle").setAttribute("aria-expanded",open?"true":"false"); $("menu-toggle").textContent=open?"✕ Tutup":"☰ Menu"; }
+  $("menu-toggle").onclick=()=>{ const open=!document.body.classList.contains("menu-open"); setMenu(open); if(open&&isMobile()){ $("shopping-panel").classList.add("hidden"); if(typeof closePopup==="function") try{ closePopup(); }catch(e){} } };
+  $("map").addEventListener("pointerdown",()=>{ if(document.body.classList.contains("menu-open")) setMenu(false); });
+  new MutationObserver(()=>{ if(!isMobile()) return; if(!$("shopping-panel").classList.contains("hidden")){ $("popup").classList.remove("open"); setMenu(false); } }).observe($("shopping-panel"),{attributes:true,attributeFilter:["class"]});
+  new MutationObserver(()=>{ if(!isMobile()) return; if($("popup").classList.contains("open")){ $("shopping-panel").classList.add("hidden"); setMenu(false); } }).observe($("popup"),{attributes:true,attributeFilter:["class"]});
+  window.addEventListener("resize",()=>{ if(!isMobile()) setMenu(false); });
   window.addEventListener("hashchange",routeHash);
   if(location.hash) routeHash();
 }
