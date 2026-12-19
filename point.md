@@ -437,3 +437,64 @@ Laporan pengguna: (1) landing: hapus kolom cari pasar + animasi peta yang bisa d
 - Animasi radar dan tampilan di perangkat asli belum diuji (hanya headless). Basemap online dan rute Valhalla masih belum teruji.
 - Masih belum: foto asli pasar, umpan balik ke Google Forms, halaman Sumber & Metadata, laporan UTS, analisis wilayah belum terlayani, cek koordinat Pasar Tekum.
 - Cara update GitHub: unggah ulang `index.html` dan `resources/qgis2web.js` (timpa), commit, tunggu 1-3 menit, refresh Ctrl+F5.
+
+## Sesi 19 Des 2026 (v9.1): batas kecamatan jadi poligon berwarna transparan
+
+- Permintaan: batas kecamatan dibuat seperti poligon (bukan hanya garis), basemap di belakang tetap terlihat; elemen lain jangan diubah.
+- Penyebab sebelumnya tidak ada fill: data `layers/BatasKecamatan_4.js` bertipe `MultiLineString` (6 kecamatan, semua ring tertutup).
+- Perbaikan: tipe geometri diubah ke `Polygon` (struktur koordinat sama), style peta utama diberi fill per kecamatan dengan alpha 0,22 (Bogor Barat biru, Selatan oranye, Tengah merah muda, Timur ungu, Utara hijau, Tanah Sereal kuning), garis putus-putus abu tetap. Di storymap fill lebih tipis (alpha 0,18). Landing (radar) tidak diubah.
+- File yang berubah: `layers/BatasKecamatan_4.js` dan `index.html`. Paket: `INPASGO_github_v9_1.zip`.
+- Catatan: legenda `styles/legend/BatasKecamatan_4.png` masih gambar garis; belum diganti.
+
+## Sesi 19 Des 2026 (v9.2): kecamatan terangkat, garis storymap titik 2, statistik baru, animasi (SELESAI DIKERJAKAN)
+
+Permintaan: warna poligon kecamatan tetap; saat titik pasar diklik, kecamatannya "terangkat"; garis penghubung titik 2 di storymap hilang; popup Statistik dibuat lebih fresh; tambah animasi di peta interaktif; JANGAN ubah hal lain. Hanya `index.html` yang berubah (paket `INPASGO_github_v9_2.zip`).
+
+### Kecamatan terangkat saat pasar diklik
+- Kecamatan ditentukan dengan point-in-polygon (bukan dari teks atribut). Layer baru (zIndex 650, di bawah titik pasar): bayangan di tanah, dinding tipis, permukaan terangkat 9 px (geser ke atas), warna kecamatan lebih pekat (alpha .46), garis tepi putih + warna kecamatan. Naik dengan efek memantul (±0,5 dtk), turun halus saat popup ditutup/filter menyembunyikan pasar.
+- Kecamatan lain tidak berubah. Ikut hilang bila "Batas kecamatan" dimatikan.
+- Fungsi: `selectEffects`, `clearEffects`, `kecamatanOf`, objek `FX`. Dipasang di `buildPopup` dan `closePopup`.
+
+### Animasi baru di peta interaktif
+- Riak emas berdenyut (3 cincin bergantian, 2,4 dtk) di sekitar pasar terpilih; berhenti saat popup ditutup. Mode `prefers-reduced-motion`: cincin diam.
+
+### Storymap
+- Penyebab garis titik 2 hilang: Plaza Bogor hanya ±25 m dari Pasar Baru Bogor, ikon digeser 22 px tapi garis tetap di koordinat asli (tertutup ikon).
+- Perbaikan: ikon digeser `PLAZA_PX=[-32,17]` dan garis (kelabu putus-putus + garis oranye progres) ikut digeser sebesar itu per resolusi lewat `storyPathGeom`. Garis 1→2→3 kini tersambung.
+
+### Popup Statistik (peta interaktif)
+- Header gradien hijau + aksen emas; 4 kartu KPI dengan hitung naik (13 pasar, 6 kecamatan, 7.184 pedagang, 5.827 kios+los); tab Pedagang / Kios + Los / Per Kecamatan; batang beranking (medali emas/perak/perunggu) tumbuh bergantian + kilau; donat warna kecamatan + legenda; mode gelap dan ponsel diuji. Isi data tidak diubah (rumus sama dengan sebelumnya).
+- Ejaan "Tanah Sareal" (data) dan "Tanah Sereal" (warna) keduanya dipetakan ke kuning.
+
+### Pengujian (headless Chromium, tile offline)
+- Klik pasar di beberapa kecamatan: popup terbuka, kecamatan benar terangkat, tutup/filter membersihkan efek, tanpa error konsol. Storymap bab 2-3 garis tersambung. Statistik: 3 tab, 1366 px, 390 px, mode gelap OK.
+- BELUM TERUJI: tampilan di basemap online asli, performa animasi riak di ponsel asli (jika patah-patah, cukup hapus panggilan `fxRippleLoop`).
+- Masih belum: foto asli pasar, umpan balik ke Google Forms, halaman Sumber & Metadata, laporan UTS, cek koordinat Pasar Tekum, legenda kecamatan masih gambar garis.
+
+### Cara update GitHub
+Unggah ulang `index.html` saja (timpa), commit, tunggu 1-3 menit, refresh Ctrl+F5.
+
+## Sesi 19 Des 2026 (v10): upgrade besar animasi + popup (SELESAI DIKERJAKAN)
+
+Permintaan: warna poligon kecamatan seragam (basemap tetap terlihat); animasi untuk modal Harga (peta + landing), Tentang, Umpan Balik, Daftar Belanja; ikon pasar lebih fresh; animasi storymap; animasi zoom saat titik pasar dituju/diklik; semua popup peta interaktif dibuat menarik (termasuk isinya). Hanya `index.html` yang berubah (paket `INPASGO_github_v10.zip`).
+
+### Yang diubah
+- **Kecamatan**: semua poligon satu warna hijau `47,122,73` (alpha .22 di peta, .18 di storymap); kecamatan yang "terangkat" juga memakai warna itu. Donat statistik tetap berwarna per kecamatan (bukan poligon).
+- **Ikon pasar**: pin tetesan bergradien (hijau; emas saat terpilih) dengan ikon kios beratap + titik status (hijau buka, oranye tutup, abu tidak beroperasi). Ikon di-cache per status (lebih ringan dari sebelumnya). Anchor `[.5,.9]`.
+- **Zoom**: fungsi `flyToMarket(coord, zoom)`: kamera terbang (zoom out sedikit lalu zoom in ke 17,5; "Fokuskan" ke 18), dipakai saat klik titik, pencarian, pasar terdekat, deep link `#pasar=`, dan tombol Fokuskan. Mode `prefers-reduced-motion` = langsung pindah.
+- **Popup pasar**: header gradien hijau + kecamatan, badge buka berdenyut, 3 kartu angka (pedagang/kios/los, hitung naik), bagian bergrid dengan ikon + animasi bertahap, harga dalam kartu mini (hitung naik), 4 tombol aksi bergaya (Fokuskan, Rute, Salin Tautan, Sejarah). ID tombol tidak berubah. Fungsi baru: `countUp()`, `section()` ditulis ulang, `priceSection()` ditulis ulang.
+- **Modal Harga / Tentang / Umpan Balik / Sambutan**: overlay fade+blur, kartu muncul memantul, header gradien, kartu harga muncul bertahap + hitung naik + panah tren bergerak, judul sambutan berkilau.
+- **Daftar Belanja**: panel meluncur masuk, header gradien, item masuk dari kiri, chip dan tombol hapus interaktif; toast status memantul.
+- **Storymap**: kamera terbang antar bab (zoom out lalu in, 1,4 dtk), cincin radar `story-ping` di titik bab aktif, isi kartu muncul bertahap, foto efek zoom pelan (Ken Burns), judul bab berkilau.
+- CSS baru ada di akhir `<style>` (blok "UPGRADE v10"). Fungsi `marketIconOld` = sisa kode lama, tidak dipakai.
+
+### Pengujian (headless Chromium, tile offline)
+- 1366px: popup Pasar Merdeka (3 kartu, 19 baris, 11 kartu harga), modal Harga/Tentang/Umpan Balik, storymap bab 3 (ping tampil), warna kecamatan seragam; ponsel 390px: popup terbuka. Tanpa error konsol.
+- BELUM TERUJI: tampilan di basemap online asli, kelancaran animasi di ponsel asli (animasi kamera/riak/ping bisa berat; bila patah-patah, hapus `fxRippleLoop` atau `.story-ping`), rute Valhalla.
+- Legenda kecamatan masih gambar garis lama (`styles/legend/BatasKecamatan_4.png`).
+
+### Masih belum
+- Foto asli pasar, umpan balik ke Google Forms, halaman Sumber & Metadata, laporan UTS, analisis wilayah belum terlayani, cek koordinat Pasar Tekum, data Sukasari/Merdeka lama.
+
+### Cara update GitHub
+Unggah ulang `index.html` saja (timpa), commit, tunggu 1-3 menit, refresh Ctrl+F5.
