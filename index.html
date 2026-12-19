@@ -583,7 +583,7 @@ body.dark .ol-attribution, body.dark .ol-attribution button { color:#edf4ef!impo
 .story-step { min-height:78vh; display:flex; flex-direction:column; justify-content:center; padding:34px 0; }
 .story-card {
   border:1px solid var(--panel-outline); border-radius:18px; padding:22px; background:var(--surface);
-  box-shadow:var(--shadow); opacity:.45; transition:opacity .3s, border-color .3s;
+  box-shadow:var(--shadow); opacity:1; transition:border-color .3s, box-shadow .3s, transform .3s;
 }
 .story-step.active .story-card { opacity:1; border-color:var(--panel-outline-strong); }
 .story-card h2 { margin:6px 0 4px; font-size:23px; line-height:1.2; }
@@ -735,7 +735,118 @@ body:not(.dark) .map-panel input[type="text"] { border-color:#2f7a49; }
 body:not(.dark) #clear-route-button { border-color:#b85c50 !important; }
 .measure-clear { border:2px solid #b85c50; color:#b23b2c; }
 body.dark .measure-clear { border-color:#d88b80; color:#ffd6cf; background:#382722; }
+
+/* ===== LANDING v5 ===== */
+.hero2{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 78% 30%,#1d5a3b,transparent 65%),#0b2217;color:#f4efe2;padding:64px 24px 0}
+.h2-bg{position:absolute;inset:0;opacity:.22;background:repeating-radial-gradient(circle at 75% 40%,transparent 0 22px,#5fb38a 22px 23px)}
+.h2-in{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;min-height:540px}
+.hero2 h1{font:600 clamp(38px,5.6vw,66px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:10px 0 18px;color:#fff}
+.h2-kick{color:#e3b95a;font-weight:700;margin:0}.h2-p{font-size:18px;line-height:1.6;max-width:520px;color:#cfe0d4}
+.h2-act{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.btn-gold{background:#e3b95a!important;color:#1b2b20!important;border-color:#e3b95a!important;font-weight:800}
+.btn-ghost{background:transparent!important;color:#f4efe2!important;border:1.5px solid rgba(244,239,226,.45)!important}
+.h2-kpi{display:flex;gap:28px;list-style:none;padding:0;margin:0;color:#a9c4b3;font-size:14px}.h2-kpi b{display:block;font:600 34px Fraunces,Georgia,serif;color:#fff}
+.h2-scene{perspective:1000px;height:470px;display:flex;align-items:center;justify-content:center}
+@keyframes sway{to{transform:rotateX(52deg) rotateZ(-18deg)}}
+.pin-ring{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.marq{border-top:1px solid rgba(244,239,226,.18);margin:36px -24px 0;overflow:hidden;white-space:nowrap;padding:14px 0;color:#a9c4b3}
+.marq div{display:inline-block;animation:mq 50s linear infinite}.marq span{margin:0 22px}@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:850px){.h2-in{grid-template-columns:1fr}.h2-scene{height:320px}.plane{width:280px;height:280px}}
+@media(prefers-reduced-motion:reduce){.plane,.pin-ring,.marq div{animation:none}}
+.eyebrow{text-transform:none!important;letter-spacing:0!important}
+.feature-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important}
+.stat-widget,.feature-card{border-radius:14px;border:1.5px solid #2f7a49}
+.cta-section{background:#0b2217!important}
+/* ===== v8: desain baru ===== */
+.map-credit{}@media(max-width:1180px){.map-credit{display:none}}@media(min-width:601px) and (max-width:1100px){.popup{top:134px;max-height:calc(100dvh - 134px - 66px)}}
+:root{--grad:linear-gradient(135deg,#2f7a49,#c7a86c)}
+html{scroll-padding-top:70px}
+#lx-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:3000}
+#lx-top{position:fixed;right:16px;bottom:18px;z-index:2000;width:44px;height:44px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:20px;cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.site-nav{backdrop-filter:blur(12px);background:color-mix(in srgb,var(--surface) 82%,transparent)!important;position:sticky;top:0;z-index:50}
+/* hero */
+.hero2{padding:56px 24px 70px!important}.hero2:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--bg,#f6f8f4);clip-path:ellipse(60% 100% at 50% 100%)}body.dark .hero2:after{background:#111b15}
+.hero2 h1{font:600 clamp(34px,5.2vw,62px)/1.05 Fraunces,Georgia,serif;margin:10px 0 16px}.hero2 h1 em{font-style:normal;background:linear-gradient(90deg,#e3b95a,#8fd6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2-kick{display:inline-block;padding:6px 14px;border:1px solid rgba(227,185,90,.5);border-radius:99px;font-size:13px}
+.h2-scene{height:auto!important;perspective:none!important}
+.lx-count{display:flex;align-items:center;gap:10px;color:#cfe0d4;font-size:14px;flex-wrap:wrap}.lx-count b{font:600 34px Fraunces,Georgia,serif;color:#e3b95a}.lx-dot{width:10px;height:10px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 0 rgba(47,158,91,.7);animation:lxp 1.8s infinite}@keyframes lxp{to{box-shadow:0 0 0 12px rgba(47,158,91,0)}}
+
+/* ===== v9: hero radar (tampilan saja, tidak bisa diklik) + Denyut Pasar ===== */
+.h2-scene{position:relative;display:block;width:100%;perspective:1300px;pointer-events:none;user-select:none}
+.rd{position:relative;margin:0 auto;width:100%;max-width:540px;aspect-ratio:1/1;transform:rotateX(24deg) rotateZ(-9deg);transform-style:preserve-3d;animation:rdfloat 7s ease-in-out infinite alternate}
+@keyframes rdfloat{from{transform:rotateX(24deg) rotateZ(-9deg) translateY(0)}to{transform:rotateX(20deg) rotateZ(-5deg) translateY(-14px)}}
+.rd:before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(95,179,138,.35),transparent 66%);filter:blur(18px)}
+.rd-disc{position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#12402a 0,#0b2217 70%);box-shadow:0 0 0 2px rgba(227,185,90,.55),0 0 0 10px rgba(227,185,90,.08),0 40px 80px rgba(0,0,0,.55),inset 0 0 60px rgba(95,179,138,.22)}
+#lx-map{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#lx-map .rg{fill:none;stroke:#5fb38a;stroke-opacity:.28;stroke-width:1}
+#lx-map .ax{stroke:#5fb38a;stroke-opacity:.18;stroke-width:1}
+#lx-map .kc{fill:none;stroke:#8fd6a8;stroke-width:1.7;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:kdraw 3.2s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--d,0s);filter:drop-shadow(0 0 4px rgba(143,214,168,.65))}
+@keyframes kdraw{to{stroke-dashoffset:0}}
+#lx-map .cr{fill:#e3b95a;stroke:#fff6d8;stroke-width:2.2;opacity:.75;transform-box:fill-box;transform-origin:center;animation:rdcore 9s linear infinite;animation-delay:var(--pd,0s)}
+#lx-map .cr.off{fill:#7d8a82;stroke:#cfd8d2}
+#lx-map .rp{fill:none;stroke:#ffd77a;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:rdping 9s linear infinite;animation-delay:var(--pd,0s)}
+@keyframes rdping{0%{opacity:.95;transform:scale(1)}16%{opacity:0;transform:scale(4.2)}100%{opacity:0;transform:scale(4.2)}}
+@keyframes rdcore{0%{opacity:1;transform:scale(1.9)}9%{opacity:1;transform:scale(1)}100%{opacity:.7;transform:scale(1)}}
+.rd-sweep{position:absolute;inset:6.3%;border-radius:50%;background:conic-gradient(from 0deg,rgba(143,214,168,0) 0deg,rgba(143,214,168,0) 230deg,rgba(143,214,168,.34) 358deg,rgba(255,225,150,.55) 360deg);animation:rdspin 9s linear infinite}
+.rd-sweep:after{content:"";position:absolute;left:calc(50% - 1px);top:0;width:2px;height:50%;background:linear-gradient(#ffd77a,rgba(255,215,122,0))}
+@keyframes rdspin{to{transform:rotate(360deg)}}
+.cf{position:absolute;padding:7px 13px;border-radius:99px;background:rgba(244,239,226,.92);color:#173525;font:700 13px Inter,sans-serif;box-shadow:0 12px 26px rgba(0,0,0,.35);animation:cfup 5.5s ease-in-out infinite alternate;animation-delay:var(--cd,0s);transform:translateZ(60px)}
+@keyframes cfup{from{translate:0 0}to{translate:0 -18px}}
+.cf.a{left:-3%;top:16%;--cd:-1s}.cf.b{right:-4%;top:30%;--cd:-3s}.cf.c{left:2%;bottom:14%;--cd:-2s}.cf.d{right:3%;bottom:8%;--cd:-4s}
+/* Denyut Pasar */
+.dp{margin-top:26px;max-width:520px;padding:16px 18px 12px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(227,185,90,.35);backdrop-filter:blur(6px)}
+.dp .lx-count{margin:0;gap:9px}.dp .lx-count b{font-size:38px}.dp-clock{margin-left:auto;font:700 12px Inter,sans-serif;color:#e3b95a;padding:4px 10px;border-radius:99px;border:1px solid rgba(227,185,90,.45)}
+.dp-bars{display:grid;grid-template-columns:repeat(24,1fr);align-items:end;gap:3px;height:64px;margin-top:12px}
+.dp-bars i{display:block;height:var(--h);min-height:4px;border-radius:4px 4px 1px 1px;background:linear-gradient(#8fd6a8,#2f9e5b);transform-origin:bottom;transform:scaleY(0);animation:dpgrow .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*35ms + .4s);opacity:.85}
+.dp-bars i.z{background:rgba(255,255,255,.14)}
+.dp-bars i.now{background:linear-gradient(#ffe39a,#e3b95a);opacity:1;box-shadow:0 0 14px rgba(227,185,90,.75)}
+@keyframes dpgrow{to{transform:scaleY(1)}}
+.dp-axis{display:flex;justify-content:space-between;font:600 10px Inter,sans-serif;color:#9fbfae;margin-top:5px}
+.dp-note{margin:8px 0 0;font-size:13px;line-height:1.5;color:#cfe0d4}
+@media(max-width:850px){.h2-scene{margin-top:10px}.rd{max-width:400px;width:88%}.cf{display:none}}
+
+/* seksi */
+.content-section{position:relative;padding-top:72px!important;padding-bottom:72px!important}
+#harga-landing,#tentang{background:var(--green-light)}
+.eyebrow{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--grad);color:#fff!important;font-weight:800;font-size:12px;letter-spacing:.5px!important;margin-bottom:10px}
+.section-heading h2{font:600 clamp(28px,4vw,44px)/1.1 Fraunces,Georgia,serif!important;letter-spacing:-.5px}
+.stat-widget{padding:26px!important;text-align:center;background:var(--surface);transition:transform .3s,box-shadow .3s}.stat-widget:hover,.feature-card:hover,.price-card:hover,.workflow-item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(28,55,36,.22)}
+.stat-widget h3{font:600 60px/1 Fraunces,Georgia,serif!important;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.bar-fill{background:var(--grad)!important;border-radius:99px}.bar-chart{border-radius:99px;overflow:hidden}
+.feature-card{padding:24px!important;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}.feature-card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
+.feature-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--green-light)}
+.price-card,.workflow-item{transition:transform .3s,box-shadow .3s}
+.workflow{counter-reset:s}.workflow-item{position:relative;padding-top:46px!important}.workflow-item:before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:20px;width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font:700 18px Fraunces,Georgia,serif;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.gallery-grid .gal-card{transition:transform .35s,box-shadow .35s;overflow:hidden}.gallery-grid .gal-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 44px rgba(0,0,0,.3)}.gallery-grid .gal-card img{transition:transform .6s}.gallery-grid .gal-card:hover img{transform:scale(1.08)}
+.lx{padding:72px 20px}.lx-in{max-width:900px;margin:0 auto}.lx-head{text-align:center;margin-bottom:24px}.lx-head h2{margin:8px 0 0;font:600 clamp(28px,4vw,44px) Fraunces,Georgia,serif;color:var(--ink)}
+.lx-faq details{background:var(--surface);border:1.5px solid var(--panel-outline);border-radius:14px;padding:16px 20px;margin-bottom:10px;color:var(--ink);transition:border-color .2s}.lx-faq details[open]{border-color:#2f7a49;box-shadow:var(--shadow)}.lx-faq summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}.lx-faq summary:after{content:"+";font-size:22px;line-height:1;color:#2f7a49}.lx-faq details[open] summary:after{content:"–"}.lx-faq p{margin:12px 0 0;line-height:1.7;color:var(--muted)}
+.cta2{padding:72px 20px;background:radial-gradient(800px 400px at 20% 0,#1d5a3b,transparent 60%),#0b2217}.cta2-in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:700px){.cta2-in{grid-template-columns:1fr}}
+.cta2-c{text-align:left;padding:30px;border-radius:22px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f4efe2;cursor:pointer;transition:transform .3s,background .3s;font-family:inherit}.cta2-c:hover{transform:translateY(-6px);background:rgba(255,255,255,.14)}.cta2-c span{font-size:36px}.cta2-c h2{font:600 26px Fraunces,Georgia,serif;margin:12px 0 8px}.cta2-c p{color:#b9d1c1;line-height:1.6;margin:0 0 16px}.cta2-c b{color:#e3b95a}
+.site-footer{background:#0b2217;color:#9fb8a8!important;padding:24px 6%!important}.site-footer a{color:#e3b95a}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.lx-dot,.rd,.rd *,.dp-bars i,.cf{animation:none!important;transition:none!important}.dp-bars i{transform:none}}
+/* peta interaktif */
+.map-panel{border-radius:16px!important;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--surface) 90%,transparent)!important;box-shadow:var(--shadow)}
+.map-panel h3{display:flex;align-items:center;gap:8px;margin-top:0}.map-panel h3:before{content:"";width:5px;height:16px;border-radius:3px;background:var(--grad)}
+.search-wrap input{border-radius:99px!important;padding:12px 18px!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important;border:2px solid var(--panel-outline-strong)!important}
+.map-toolbar .btn{border-radius:99px!important;box-shadow:0 8px 24px rgba(0,0,0,.18)}.map-toolbar .btn:hover{transform:translateY(-2px)}
+.mt-chip{font-weight:800}.mt-chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f9e5b;margin-right:6px}
+.popup{border-radius:18px!important;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)!important}
+.map-layout::-webkit-scrollbar,.popup::-webkit-scrollbar,.story-steps::-webkit-scrollbar{width:7px}.map-layout::-webkit-scrollbar-thumb,.popup::-webkit-scrollbar-thumb{background:var(--panel-outline);border-radius:9px}
+/* storymap */
+#st-bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:3000;display:none}
+.story-card{border-radius:18px!important;box-shadow:var(--shadow)!important;transition:transform .4s,box-shadow .4s,opacity .4s;border-left:6px solid var(--accent)!important}
+.story-step{opacity:1}.story-card{background:#fff!important;color:#1b2b20}.story-card h2,.story-card h3,.story-card strong{color:#16301f}.story-card p,.story-card li,.story-card td,.story-card small{color:#2a3a2f}.story-card h3{color:#4d6455}
+.story-step.active .story-card{transform:translateY(-2px);border-left-color:#2f7a49!important;border-color:#2f7a49!important;box-shadow:0 0 0 3px rgba(47,122,73,.18),0 22px 50px rgba(20,48,30,.30)!important}
+body.dark .story-card{background:#16261c!important;color:#e8f0ea;border-color:#4f8a62!important}body.dark .story-card h2,body.dark .story-card h3,body.dark .story-card strong{color:#f1f7f3}body.dark .story-card p,body.dark .story-card li,body.dark .story-card td,body.dark .story-card small{color:#d4e2d8}
+#storymap-page .story-steps{background:transparent}
+.story-era{background:var(--grad)!important;color:#fff!important;font-weight:800}
+.story-controls .btn,.story-progress{border-radius:99px!important;backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.story-progress{background:var(--surface)}
+.story-kbd{position:absolute;left:10px;top:52px;z-index:5;font:700 10px Inter,sans-serif;padding:3px 9px;border-radius:99px;background:var(--surface);color:var(--muted);border:1px solid var(--control-outline)}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&display=swap">
 </head>
 <body>
 <!-- INPASGO! WebGIS Informasi Pasar Kota Bogor | Dibuat oleh Candra Yanuar Fawazul Haq (NPM 2406361132) -->
@@ -779,7 +890,7 @@ body.dark .measure-clear { border-color:#d88b80; color:#ffd6cf; background:#3827
 <div id="about-modal" class="modal-overlay hidden">
   <div class="modal-content wide-modal">
     <div class="modal-head"><h3>Tentang INPASGO!</h3><button class="panel-close" type="button" data-close="about-modal" aria-label="Tutup">×</button></div>
-    <p class="credit-line" style="font-size:13px">Dibuat oleh <strong>Candra Yanuar Fawazul Haq</strong><br>NPM <strong>2406361132</strong><br>Tugas UAS KIVD (A)</p>
+    <p class="credit-line" style="font-size:13px">Dibuat oleh <strong>Candra Yanuar Fawazul Haq</strong><br>NPM <strong>2406361132</strong> · Tugas UAS KIVD</p>
     <h4 class="modal-h4">Sumber data & teknologi</h4>
     <ul class="about-list">
       <li>Lokasi pasar, batas kecamatan, jaringan jalan: layer QGIS (qgis2web, OpenLayers).</li>
@@ -789,6 +900,7 @@ body.dark .measure-clear { border-color:#d88b80; color:#ffd6cf; background:#3827
     </ul>
     <h4 class="modal-h4">Catatan penting</h4>
     <ul class="about-list">
+      <li>Gambar pasar berupa ilustrasi bila foto asli belum ada (foto: <code>images/pasar-nama.jpg</code>).</li>
       <li>Harga adalah acuan nasional; harga di tiap pasar dapat berbeda.</li>
       <li>Jam buka dan status dihitung dari data yang ada, bukan pemantauan langsung.</li>
     </ul>
@@ -823,59 +935,17 @@ body.dark .measure-clear { border-color:#d88b80; color:#ffd6cf; background:#3827
   </nav>
 
   <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <div>
-          <div class="eyebrow">TEMUKAN PASAR LO!</div>
-          <h1>Cari Pasar Boleh, <br><span>Kehilangan Arah Jangan.</span></h1>
-          <p class="hero-description">
-            Jelajahi pasar Kota Bogor tanpa harus bingung mulai dari mana. Temukan lokasi pasar, kenali informasi pentingnya, dan telusuri akses jalan dalam satu peta interaktif.
-          </p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" onclick="showMap()" type="button">Jelajahi Peta Interaktif</button>
-            <button class="btn" type="button" onclick="showStory()">Baca Sejarah Pasar</button>
-            <a class="btn" href="#tentang">Pelajari WebGIS</a>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="map-art">
-            <svg viewBox="0 0 500 430" role="img" aria-label="llustrasi peta lokasi pasar">
-              <rect width="500" height="430" fill="#e1eadb"/>
-              <path d="M0 70L130 40 210 95 305 40 500 105V0H0Z" fill="#c7d9bd"/>
-              <path d="M0 330L100 280 190 340 275 270 370 330 500 260V430H0Z" fill="#d0dfc7"/>
-              <g fill="none" stroke="#fff" stroke-width="17">
-                <path d="M-20 160L100 140 175 205 250 165 330 215 520 145"/>
-                <path d="M50-20L90 100 65 220 135 325 115 450"/>
-                <path d="M235-20L215 100 275 185 240 290 320 450"/>
-                <path d="M390-10L360 110 420 205 380 315 450 450"/>
-                <path d="M-10 270L125 250 225 300 340 260 510 300"/>
-              </g>
-              <g fill="none" stroke="#d4b989" stroke-width="2">
-                <path d="M-20 160L100 140 175 205 250 165 330 215 520 145"/>
-                <path d="M50-20L90 100 65 220 135 325 115 450"/>
-                <path d="M235-20L215 100 275 185 240 290 320 450"/>
-                <path d="M390-10L360 110 420 205 380 315 450 450"/>
-                <path d="M-10 270L125 250 225 300 340 260 510 300"/>
-              </g>
-              <g fill="#315b43" stroke="#fff" stroke-width="4">
-                <circle cx="145" cy="145" r="12"/>
-                <circle cx="252" cy="205" r="15"/>
-                <circle cx="355" cy="155" r="12"/>
-                <circle cx="190" cy="315" r="12"/>
-                <circle cx="365" cy="350" r="12"/>
-                <circle cx="92" cy="250" r="11"/>
-              </g>
-              <g font-family="Arial" font-size="12" font-weight="bold" fill="#385340">
-                <text x="165" y="135">Pasar ada di mana aja?</text>
-                <text x="270" y="196">Jauh ga ya dari rumah?</text>
-                <text x="374" y="145">Harga tomat berapa?</text>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <section class="hero2"><div class="h2-bg"></div><div class="h2-in"><div>
+<p class="h2-kick">WebGIS Informasi Pasar Kota Bogor</p>
+<h1>Semua pasar Kota Bogor, <em>dalam satu peta.</em></h1>
+<p class="h2-p">Temukan lokasi, jam buka, harga acuan pangan, dan rute ke pasar terdekat.</p>
+<div class="h2-act lx-quick"><button class="btn btn-gold" type="button" data-q="map">Buka peta interaktif</button><button class="btn btn-ghost" type="button" data-q="open">🟢 Buka sekarang</button><button class="btn btn-ghost" type="button" data-q="near">📍 Terdekat</button><button class="btn btn-ghost" type="button" data-q="story">📖 Storymap</button></div>
+<div class="dp"><div class="lx-count"><span class="lx-dot"></span><b id="lx-open">–</b><span>dari <span id="lx-total">13</span> pasar sedang buka</span><span class="dp-clock" id="lx-clock"></span></div>
+<div class="dp-bars" id="dp-bars" role="img" aria-label="Jumlah pasar yang buka pada tiap jam"></div>
+<div class="dp-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<p class="dp-note" id="dp-note"></p></div></div>
+<div class="h2-scene" aria-hidden="true"><div class="rd"><div class="rd-disc"></div><svg id="lx-map" viewBox="0 0 600 600"></svg><div class="rd-sweep"></div>
+<span class="cf a">🌶️ Cabai</span><span class="cf b">🍚 Beras</span><span class="cf c">🥬 Sayur segar</span><span class="cf d">🐟 Ikan</span></div></div></div></section>
     <!-- WIDGET VISUALISASI STATISTIK -->
     <section class="content-section" style="padding-bottom: 20px;">
       <div class="section-inner">
@@ -956,6 +1026,9 @@ body.dark .measure-clear { border-color:#d88b80; color:#ffd6cf; background:#3827
             <h3>Eksplorasi dan Akses</h3>
             <p>Gunakan pencarian, filter, pengukuran jarak, navigasi, dan ekspor GeoJSON.</p>
           </article>
+<article class="feature-card"><div class="feature-icon">📖</div><h3>Storymap sejarah</h3><p>Ikuti perjalanan 13 pasar Kota Bogor dari masa ke masa, bab demi bab.</p></article>
+          <article class="feature-card"><div class="feature-icon">🥬</div><h3>Harga dan daftar belanja</h3><p>Pantau harga acuan pangan dan hitung perkiraan biaya belanja Anda.</p></article>
+          <article class="feature-card"><div class="feature-icon">🚗</div><h3>Rute dan pasar terdekat</h3><p>Buat rute dari lokasi Anda dan temukan pasar yang paling dekat dan sedang buka.</p></article>
         </div>
         <div class="section-heading" style="margin-top:50px">
           <div class="eyebrow">PANDUAN PENGGUNAAN</div>
@@ -978,15 +1051,14 @@ body.dark .measure-clear { border-color:#d88b80; color:#ffd6cf; background:#3827
       </div>
     </section>
 
-    <section class="cta-section">
-      <div class="cta-inner">
-        <div>
-          <h2>Jelajahi Pasar Kota Bogor</h2>
-          <p>Jelajahi peta interaktif dan temukan informasi pasar Kota Bogor.</p>
-        </div>
-        <button class="btn" onclick="showMap()" type="button">Buka Peta Interaktif</button>
-      </div>
-    </section>
+    <section class="lx lx-faq" id="lx-faq"><div class="lx-in"><div class="lx-head rv"><div class="eyebrow">FAQ</div><h2>Pertanyaan umum</h2></div>
+<details class="rv"><summary>Dari mana data pasar dan harga berasal?</summary><p>Lokasi dan atribut pasar berasal dari data spasial Kota Bogor yang dikurasi. Harga pangan adalah harga acuan nasional (PIHPS), bukan harga per pasar, sehingga hanya sebagai pembanding.</p></details>
+<details class="rv"><summary>Bagaimana status buka/tutup dihitung?</summary><p>Berdasarkan jam operasional yang tercatat dan waktu WIB. Jam bisa berubah pada hari libur, jadi konfirmasi langsung bila perlu.</p></details>
+<details class="rv"><summary>Bisakah saya membagikan pasar tertentu?</summary><p>Ya. Buka detail pasar lalu pilih Bagikan; tautan akan langsung membuka pasar itu di peta.</p></details>
+<details class="rv"><summary>Peta dasar tidak muncul atau lambat?</summary><p>Peta dasar dimuat dari internet. Periksa koneksi Anda, atau ganti pilihan basemap di panel peta.</p></details></div></section>
+<button id="lx-top" type="button" aria-label="Kembali ke atas">↑</button><div id="lx-bar"></div>
+<section class="cta2"><div class="cta2-in rv"><button class="cta2-c" type="button" onclick="showMap()"><span>🗺️</span><h2>Jelajahi peta interaktif</h2><p>Filter, rute, harga pangan, dan daftar belanja dalam satu layar.</p><b>Buka peta →</b></button><button class="cta2-c" type="button" onclick="showStory()"><span>📖</span><h2>Baca storymap sejarah</h2><p>Perjalanan 13 pasar Kota Bogor dari masa ke masa, bab demi bab.</p><b>Mulai membaca →</b></button></div></section>
+
   </main>
   
   <footer class="site-footer">
@@ -1800,7 +1872,7 @@ function bindControls() {
   $("close-feedback").onclick=()=>$("feedback-modal").classList.add("hidden");
   $("feedback-form").onsubmit=(e)=>{
     e.preventDefault();
-    message("Terima kasih! Umpan balik Anda telah dikirim.", 4000);
+    message("Terima kasih! Masukan Anda sangat berarti.", 4000);
     $("feedback-modal").classList.add("hidden");
     $("feedback-form").reset();
   };
@@ -2101,6 +2173,9 @@ function initialize() {
       window.doHover=false; window.doHighlight=false;
       if(typeof onPointerMove==="function") S.map.un("pointermove",onPointerMove);
       if(typeof pointerOnFeature==="function") S.map.un("pointermove",pointerOnFeature);
+      /* Popup bawaan qgis2web dimatikan: handler klik bawaannya (closer.blur) error dan memblokir popup pasar INPASGO */
+      if(typeof onSingleClickFeatures==="function") S.map.un("singleclick",onSingleClickFeatures);
+      if(typeof onSingleClickWMS==="function") S.map.un("singleclick",onSingleClickWMS);
     } catch(e) {}
     // Performa ponsel: batasi resolusi kanvas (layar 3x terlalu berat)
     try {
@@ -2716,8 +2791,9 @@ function initUpgrade(){
       p.style.top="auto"; p.style.bottom=(window.innerHeight-limit+6)+"px";
       p.style.maxHeight=Math.max(150,Math.min(window.innerHeight*0.53,limit-170))+"px";
     } else {
-      p.style.bottom="auto"; p.style.top="82px";
-      p.style.maxHeight=Math.max(160,limit-82-8)+"px";
+      const tb=document.querySelector(".map-toolbar"), T=window.innerWidth<1500&&tb?Math.max(82,Math.round(tb.getBoundingClientRect().bottom+8)):82;
+      p.style.bottom="auto"; p.style.top=T+"px";
+      p.style.maxHeight=Math.max(160,limit-T-8)+"px";
     }
   }
   window.layoutPopup=layoutPopup;
@@ -2752,6 +2828,73 @@ const timer=setInterval(()=>{
   if(attempts>=40) { clearInterval(timer); message("Peta belum berhasil dimuat. Periksa resource dan layer QGIS2Web."); }
 },300);
 
+
+/* ===== v8: landing & peta & storymap ===== */
+(function(){
+  const NS="http://www.w3.org/2000/svg", R=6378137, mx=l=>l*Math.PI/180*R, my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*R;
+  const feats=(window.json_InformasiPasar_5&&json_InformasiPasar_5.features)||[], kec=(window.json_BatasKecamatan_4&&json_BatasKecamatan_4.features)||[];
+  const dataOf=n=>{ const k=Object.keys(MANUAL_MARKET_DATA).find(k=>norm(k)===norm(n)||norm(n).includes(norm(k))||norm(k).includes(norm(n))); return k?MANUAL_MARKET_DATA[k]:{}; };
+  const stOf=n=>{ try{return openState(dataOf(n)).state;}catch(e){return "unk";} };
+  const COL={open:"#2f9e5b",closed:"#d9482b","closed-perm":"#6f7a73",unk:"#c9833a"}, TXT={open:"Buka sekarang",closed:"Tutup","closed-perm":"Tidak beroperasi",unk:"Jam belum diketahui"};
+  const rings=g=>g.type==="Polygon"||g.type==="MultiLineString"?g.coordinates:g.type==="MultiPolygon"?g.coordinates.flat():g.type==="LineString"?[g.coordinates]:[];
+  const afterInit=f=>{ let n=0; const t=setInterval(()=>{ n++; if(S.initialized){ clearInterval(t); f(); } else if(n>60) clearInterval(t); },250); };
+  const openCount=()=>feats.filter(f=>stOf(f.properties.nama_pasar)==="open").length;
+  function build(){
+    const svg=$("lx-map"); if(!svg||!feats.length) return; svg.innerHTML="";
+    const C=300, Rr=258, T=9, mk=(t,at)=>{ const e=document.createElementNS(NS,t); for(const k in at) e.setAttribute(k,at[k]); return e; };
+    const pts=feats.map(f=>f.geometry.coordinates), xs=pts.map(p=>mx(p[0])), ys=pts.map(p=>my(p[1]));
+    const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys), cx=(x0+x1)/2, cy=(y0+y1)/2;
+    const s=(Rr*1.5)/Math.max(x1-x0,y1-y0), P=p=>[C+(mx(p[0])-cx)*s, C-(my(p[1])-cy)*s];
+    const defs=mk("defs",{}), cp=mk("clipPath",{id:"rdclip"}); cp.appendChild(mk("circle",{cx:C,cy:C,r:Rr})); defs.appendChild(cp); svg.appendChild(defs);
+    [.25,.5,.75,1].forEach(k=>svg.appendChild(mk("circle",{class:"rg",cx:C,cy:C,r:Rr*k})));
+    svg.appendChild(mk("line",{class:"ax",x1:C-Rr,y1:C,x2:C+Rr,y2:C})); svg.appendChild(mk("line",{class:"ax",x1:C,y1:C-Rr,x2:C,y2:C+Rr}));
+    const gk=mk("g",{"clip-path":"url(#rdclip)"}); svg.appendChild(gk);
+    kec.forEach((k,i)=>{ gk.appendChild(mk("path",{class:"kc",pathLength:1,style:"--d:"+(i*.35)+"s",d:rings(k.geometry).map(r=>"M"+r.map(p=>P(p).map(v=>v.toFixed(1)).join(",")).join("L")).join("")})); });
+    feats.forEach(f=>{
+      const [x,y]=P(f.geometry.coordinates), st=stOf(f.properties.nama_pasar), off=st==="closed-perm";
+      let ang=Math.atan2(x-C,-(y-C))*180/Math.PI; if(ang<0) ang+=360;
+      const g=mk("g",{style:"--pd:"+(ang/360*T).toFixed(2)+"s"});
+      g.appendChild(mk("circle",{class:"rp",cx:x,cy:y,r:7})); g.appendChild(mk("circle",{class:"cr"+(off?" off":""),cx:x,cy:y,r:7}));
+      svg.appendChild(g);
+    });
+  }
+  /* Denyut Pasar: berapa pasar yang buka pada tiap jam (dihitung dari data jam operasional) */
+  const spans=()=>feats.map(f=>{ const n=f.properties.nama_pasar; if(stOf(n)==="closed-perm") return null; const m=String(dataOf(n).jamOperasional||"").match(/(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})/); return m?[+m[1]*60+ +m[2], +m[3]*60+ +m[4]]:null; }).filter(Boolean);
+  function pulse(){
+    const box=$("dp-bars"); if(!box) return; const sp=spans(), cnt=[...Array(24).keys()].map(h=>sp.filter(([a,b])=>h*60+30>=a&&h*60+30<b).length), mxv=Math.max(1,...cnt);
+    const hr=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"})).getHours();
+    if(!box.children.length){ box.innerHTML=cnt.map((c,h)=>'<i style="--i:'+h+';--h:'+Math.round(c/mxv*100)+'%" class="'+(c?"":"z")+'" title="'+String(h).padStart(2,"0")+'.00 · '+c+' pasar buka"></i>').join(""); }
+    [...box.children].forEach((el,h)=>el.classList.toggle("now",h===hr));
+    const peak=cnt.map((c,h)=>c===mxv?h:-1).filter(h=>h>=0), first=Math.min(...sp.map(x=>x[0])), last=Math.max(...sp.map(x=>x[1])), f2=m=>String(Math.floor(m/60)).padStart(2,"0")+"."+String(m%60).padStart(2,"0");
+    $("dp-note").textContent="Pasar paling pagi mulai "+f2(first)+" dan paling akhir tutup "+f2(last)+" WIB. Paling banyak pasar buka pukul "+String(peak[0]).padStart(2,"0")+".00–"+String(peak[peak.length-1]+1).padStart(2,"0")+".00. Batang emas = jam sekarang.";
+    const t=$("lx-total"); if(t) t.textContent=feats.length;
+  }
+  function live(){ $("lx-clock").textContent=new Date().toLocaleString("id-ID",{weekday:"long",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"})+" WIB"; $("lx-open").textContent=openCount(); try{pulse();}catch(e){} const c=$("mt-open"); if(c) c.lastChild.textContent=openCount()+" buka"; }
+  const act=k=>{ if(k==="story") return showStory(); showMap(); if(k==="map") return;
+    afterInit(()=>{ if(k==="open"){ const c=$("open-filter"); if(c){ if(c.type==="checkbox") c.checked=true; c.dispatchEvent(new Event("change",{bubbles:true})); } } else { const nb=[...document.querySelectorAll("button")].find(x=>/terdekat/i.test(x.textContent)&&!x.dataset.q); if(nb) nb.click(); } }); };
+  document.querySelectorAll(".lx-quick button").forEach(b=>b.onclick=()=>act(b.dataset.q));
+  const bar=$("lx-bar"), top=$("lx-top");
+  addEventListener("scroll",()=>{ const h=document.documentElement, on=!$("landing").classList.contains("hidden"), p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight); bar.style.width=on?p*100+"%":"0"; top.style.display=on&&h.scrollTop>600?"block":"none"; },{passive:true});
+  top.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+  const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.1}):null;
+  const rv=()=>document.querySelectorAll(".feature-card,.stat-widget,.price-card,.workflow-item,.gal-card,.section-heading,.rv:not(.in)").forEach(el=>{ if(el.classList.contains("in")||el.dataset.rv) return; el.dataset.rv=1; el.classList.add("rv"); io?io.observe(el):el.classList.add("in"); });
+  rv(); setTimeout(rv,1500); setTimeout(rv,4000);
+  /* peta interaktif: chip buka-sekarang, pusatkan, layar penuh, pintasan "/" */
+  afterInit(()=>{ const tb=document.querySelector(".map-toolbar"); if(!tb||$("mt-open")) return; const v=S.map.getView(), c0=v.getCenter(), z0=v.getZoom();
+    const mk=(h,t,f,id)=>{ const b=document.createElement("button"); b.className="btn"+(id?" mt-chip":""); b.type="button"; b.title=t; b.innerHTML=h; if(id) b.id=id; b.onclick=f; tb.appendChild(b); return b; };
+    mk('<i></i>–','Pasar yang sedang buka',()=>act("open"),"mt-open"); mk("🏠","Pusatkan ulang peta",()=>S.map.getView().animate({center:c0,zoom:z0,duration:700}));
+    mk("⛶","Layar penuh",()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); }); live(); });
+  document.addEventListener("keydown",e=>{ const mapOn=!$("webmap-page").classList.contains("hidden"); if(e.key==="/"&&mapOn&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); $("market-search").focus(); }
+    const stOn=!$("storymap-page").classList.contains("hidden"); if(stOn&&!/INPUT|SELECT/.test(document.activeElement.tagName)){ if(e.key==="ArrowRight"||e.key==="ArrowDown"&&0) $("story-next").click(); if(e.key==="ArrowLeft") $("story-prev").click(); } });
+  /* storymap: bar baca, bab aktif, petunjuk keyboard */
+  const sb=document.createElement("div"); sb.id="st-bar"; document.body.appendChild(sb);
+  const sv=document.querySelector(".story-visual"); if(sv){ const k=document.createElement("div"); k.className="story-kbd"; k.textContent="← → ganti bab"; sv.appendChild(k); }
+  addEventListener("scroll",()=>{ const on=!$("storymap-page").classList.contains("hidden"); sb.style.display=on?"block":"none"; if(on){ const h=document.documentElement; sb.style.width=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100+"%"; } },{passive:true});
+  const so="IntersectionObserver" in window?null:null;
+  const steps=()=>{ document.querySelectorAll(".story-step:not([data-so])").forEach(el=>{ el.dataset.so=1; so?so.observe(el):el.classList.add("act"); }); };
+  steps(); setTimeout(steps,1200); setTimeout(steps,3500);
+  try{ build(); live(); setInterval(live,30000); }catch(e){ console.error("landing:",e); }
+})();
 })();
 </script>
 </body>

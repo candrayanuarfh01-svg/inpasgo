@@ -96,14 +96,14 @@ function stopMediaInPopup() {
         media.currentTime = 0;
     });
 }
-closer.onclick = function() {
+if (closer) closer.onclick = function() {
     container.style.display = 'none';
     closer.blur();
     stopMediaInPopup();
     return false;
 };
 var overlayPopup = new ol.Overlay({
-    element: container,
+    element: document.createElement('div'), /* INPASGO: popup bawaan qgis2web tidak dipakai */
 	autoPan: true
 });
 map.addOverlay(overlayPopup)
